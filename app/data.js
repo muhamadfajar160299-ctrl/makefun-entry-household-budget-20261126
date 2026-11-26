@@ -21,7 +21,7 @@ var CATEGORIES = [
 
 var MONTHS = ["2026-10", "2026-11"];
 
-/* type: "income" (uang masuk) or "expense" (uang keluar). */
+/* type: "income" (money in) or "expense" (money out). */
 var TRANSACTIONS = [
   /* --- October 2026 --- */
   { id: "oct-01", date: "2026-10-01", desc: "Dad's paycheck (store clerk)", category: "food", amount: 3800, type: "income" },

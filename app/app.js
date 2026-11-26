@@ -179,7 +179,7 @@ function attachDollarInputs() {
 
 function budgetBar(cat, actual, budget) {
   var pct = budget > 0 ? Math.round((actual / budget) * 100) : 0;
-  var cls = actual > budget ? "over" : (pct >= 85 ? "near" : "");
+  var cls = actual > budget ? "over" : (actual === budget ? "exact" : (pct >= 85 ? "near" : ""));
   var diff = budget - actual;
   var status = actual > budget
     ? '<span class="pill warn">Over ' + formatDollarsShort(Math.abs(diff)) + '</span>'
@@ -244,7 +244,7 @@ function viewDashboard() {
     '</div>' +
     '<div class="grid grid-2" style="margin-top:12px">' +
     '<div class="card"><h2>Spending by category</h2>' +
-    '<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">' + donutChart(donutItems, 170, "Total spent", formatDollarsShort(t.expense)) + '</div>' + legend +
+    '<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">' + donutChart(donutItems, 170, "Total spent", formatDollars(t.expense)) + '</div>' + legend +
     '<p class="small muted">Food is still the biggest category. <a href="#/categories">See the category breakdown</a>.</p></div>' +
     '<div class="card"><h2>Budget vs actual</h2>' + bars +
     '<p class="small muted"><a href="#/planner">Change each category budget in the Planner</a>.</p></div>' +
@@ -270,17 +270,26 @@ function viewCategories() {
   for (var i = 0; i < CATEGORIES.length; i++) {
     items.push({ label: CATEGORIES[i].name, value: ct[CATEGORIES[i].id], color: CATEGORIES[i].color, short: formatDollarsShort(ct[CATEGORIES[i].id]) });
   }
+  var donutItems = [];
+  for (var k = 0; k < CATEGORIES.length; k++) {
+    if (CATEGORIES[k].id === "savings") continue;
+    donutItems.push({ label: CATEGORIES[k].name, value: ct[CATEGORIES[k].id], color: CATEGORIES[k].color, short: formatDollarsShort(ct[CATEGORIES[k].id]) });
+  }
+  var spentTotal = monthTotals(state.month).expense;
+  var legendItems = state.chartType === "bar" ? items : donutItems;
   var chart = state.chartType === "bar"
     ? barChart(items, 520, 280)
-    : '<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">' + donutChart(items, 210, "Total", formatDollarsShort(monthTotals(state.month).expense + monthTotals(state.month).saving)) + '</div>';
+    : '<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">' + donutChart(donutItems, 210, "Total spent", formatDollars(spentTotal)) + '</div>';
   var rows = "";
   for (var j = 0; j < CATEGORIES.length; j++) {
     var cat = CATEGORIES[j];
     var actual = ct[cat.id];
     var diff = b[cat.id] - actual;
-    var status = actual > b[cat.id]
-      ? '<span class="pill warn">Over budget</span>'
-      : (actual >= b[cat.id] * 0.85 ? '<span class="pill amber">Almost gone</span>' : '<span class="pill">On track</span>');
+    var status;
+    if (actual > b[cat.id]) status = '<span class="pill warn">Over budget</span>';
+    else if (actual === b[cat.id]) status = '<span class="pill">On budget</span>';
+    else if (actual >= b[cat.id] * 0.85) status = '<span class="pill amber">Almost gone</span>';
+    else status = '<span class="pill">On track</span>';
     rows += '<tr><td><span class="dot" style="background:' + cat.color + '"></span><strong>' + escapeHtml(cat.name) +
       '</strong><br><span class="small muted">' + escapeHtml(cat.note) + '</span></td>' +
       '<td class="num">' + formatDollars(b[cat.id]) + '</td><td class="num">' + formatDollars(actual) + '</td>' +
@@ -295,9 +304,10 @@ function viewCategories() {
     '<button type="button" data-chart="donut" class="' + (state.chartType === "donut" ? "active" : "") + '">Donut</button>' +
     '<button type="button" data-chart="bar" class="' + (state.chartType === "bar" ? "active" : "") + '">Bars</button>' +
     '</div></div>' + chart +
-    '<div class="legend">' + items.map(function (it) {
+    '<div class="legend">' + legendItems.map(function (it) {
       return '<span><span class="dot" style="background:' + it.color + '"></span>' + escapeHtml(it.label) + ' — ' + formatDollarsShort(it.value) + '</span>';
-    }).join("") + '</div></div>' +
+    }).join("") + '</div>' +
+    (state.chartType === "donut" ? '<p class="small muted">Savings is money set aside, not spending, so it is not part of this donut. It still shows in the table below.</p>' : "") + '</div>' +
     '<div class="card" style="margin-top:16px"><h2>Breakdown by category</h2><div class="table-wrap"><table>' +
     '<thead><tr><th>Category</th><th class="num">Budget</th><th class="num">Spent</th><th class="num">Difference</th><th>Status</th><th></th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table></div></div>';
@@ -474,7 +484,7 @@ function viewTransactions() {
     var tx = list[j];
     rows += '<tr class="' + tx.type + '"><td>' + formatDate(tx.date) + '</td><td>' + escapeHtml(tx.desc) + '</td>' +
       '<td>' + escapeHtml(categoryById(tx.category).name) + '</td>' +
-      '<td>' + (tx.type === "income" ? "Income" : "Spending") + '</td>' +
+      '<td>' + (tx.type === "income" ? "Income" : (tx.category === "savings" ? "Savings" : "Spending")) + '</td>' +
       '<td class="num amount">' + (tx.type === "income" ? "+" : "−") + formatDollars(tx.amount) + '</td>' +
       '<td><button type="button" class="btn secondary small" data-edit="' + tx.id + '">Edit</button> ' +
       '<button type="button" class="btn danger small" data-delete="' + tx.id + '">Delete</button></td></tr>';

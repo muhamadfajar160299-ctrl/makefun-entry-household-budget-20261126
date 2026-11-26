@@ -1,4 +1,4 @@
-/* format.js — one job: turn numbers and dates into readable Indonesian text. */
+/* format.js — one job: turn numbers and dates into readable English text. */
 
 function formatDollars(amount) {
   var n = Math.round(Number(amount) || 0);

@@ -94,6 +94,7 @@ svg { max-width: 100%; }
 .meter > span { display: block; height: 100%; background: var(--green-600); border-radius: 999px; }
 .meter > span.over { background: var(--red); }
 .meter > span.near { background: #d97706; }
+.meter > span.exact { background: var(--green-700); }
 .bar-row { display: grid; grid-template-columns: 160px 1fr 112px; gap: 10px; align-items: center; padding: 4px 0; border-bottom: 1px dashed var(--line); }
 .bar-row:last-child { border-bottom: 0; }
 .bar-row .bar-name { font-weight: 600; font-size: 14px; white-space: nowrap; }
