@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DompetKeluarga — Anggaran Rumah Tangga Keluarga Santoso</title>
+<meta name="description" content="DompetKeluarga: dasbor anggaran rumah tangga, perencana belanja bulanan, pelacak tabungan, dan daftar transaksi untuk Keluarga Santoso di Jakarta. Semua data tersimpan di peramban Anda.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#/dashboard">
+      <span class="brand-mark" aria-hidden="true">Dk</span>
+      <span class="brand-text"><strong>DompetKeluarga</strong><small>Anggaran rumah tangga, rapi setiap bulan</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigasi utama">
+      <a href="#/dashboard" data-route="dashboard">Dasbor</a>
+      <a href="#/kategori" data-route="kategori">Kategori</a>
+      <a href="#/perencana" data-route="perencana">Perencana</a>
+      <a href="#/tujuan" data-route="tujuan">Tujuan Tabungan</a>
+      <a href="#/transaksi" data-route="transaksi">Transaksi</a>
+      <a href="#/tips" data-route="tips">Tips Hemat</a>
+    </nav>
+    <div class="month-picker">
+      <label for="monthSelect">Bulan</label>
+      <select id="monthSelect" aria-label="Pilih bulan"></select>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="view" aria-live="polite"></main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><strong>DompetKeluarga</strong> — contoh keluarga: Keluarga Santoso, Jakarta (ayah, ibu, dua anak).
+    Semua angka di situs ini adalah <strong>angka contoh</strong> untuk menunjukkan cara kerja situs, bukan data statistik resmi.
+    Data yang Anda tambah atau ubah tersimpan hanya di peramban Anda sendiri.</p>
+    <p class="footer-links">
+      <a href="#/dashboard">Dasbor</a> · <a href="#/kategori">Kategori</a> · <a href="#/perencana">Perencana</a> ·
+      <a href="#/tujuan">Tujuan Tabungan</a> · <a href="#/transaksi">Transaksi</a> · <a href="#/tips">Tips Hemat</a>
+    </p>
+  </div>
+</footer>
+
+<script src="format.js"></script>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
