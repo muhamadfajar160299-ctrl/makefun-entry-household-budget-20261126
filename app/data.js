@@ -1,105 +1,105 @@
 /* data.js — one job: the example household's figures.
-   Keluarga Santoso is an invented example family. Every amount below is an
+   The Johnsons are an invented example family. Every amount below is an
    EXAMPLE figure chosen to show how the site works, never an official statistic. */
 
 var FAMILY = {
-  name: "Keluarga Santoso",
-  city: "Jakarta",
-  members: "Ayah, Ibu, dan dua anak (usia 9 dan 6 tahun)",
-  note: "Keluarga contoh — semua angka di situs ini adalah angka contoh."
+  name: "The Johnson Family",
+  city: "Austin, Texas",
+  members: "Two parents and two kids (ages 9 and 6)",
+  note: "Example family — every figure on this site is an example figure."
 };
 
 var CATEGORIES = [
-  { id: "makanan",    name: "Makanan & Belanja",  budget: 1600000, color: "#15803d", note: "Pasar, supermarket, beras, dan makan di luar." },
-  { id: "hunian",     name: "Hunian & Utilitas",  budget: 1200000, color: "#1d4ed8", note: "Kontrakan, listrik, air, gas, dan internet." },
-  { id: "transport",  name: "Transportasi",       budget: 600000,  color: "#b45309", note: "Bensin motor, ojek daring, parkir, dan servis." },
-  { id: "sekolah",    name: "Sekolah Anak",       budget: 700000,  color: "#7c3aed", note: "SPP, buku, alat tulis, dan les." },
-  { id: "kesehatan",  name: "Kesehatan",         budget: 300000,  color: "#be185d", note: "Obat, vitamin, dan periksa dokter." },
-  { id: "hiburan",    name: "Hiburan & Lainnya",  budget: 250000,  color: "#0e7490", note: "Langganan tontonan, pulsa, dan jalan-jalan." },
-  { id: "tabungan",   name: "Tabungan",           budget: 750000,  color: "#166534", note: "Uang yang dipindah ke rekening tabungan." }
+  { id: "food",       name: "Food & Groceries",   budget: 1600, color: "#15803d", note: "Groceries, rice, and eating out." },
+  { id: "housing",    name: "Housing & Utilities", budget: 1200, color: "#1d4ed8", note: "Rent, electricity, water, gas, and internet." },
+  { id: "transport",  name: "Transportation",     budget: 600,  color: "#b45309", note: "Car gas, rideshare, parking, and service." },
+  { id: "school",     name: "Kids' School",       budget: 700,  color: "#7c3aed", note: "School fees, books, supplies, and tutoring." },
+  { id: "health",     name: "Health",             budget: 300,  color: "#be185d", note: "Medicine, vitamins, and doctor visits." },
+  { id: "fun",        name: "Fun & Extras",       budget: 250,  color: "#0e7490", note: "Streaming, phone plan, and days out." },
+  { id: "savings",    name: "Savings",            budget: 750,  color: "#166534", note: "Money moved to the savings account." }
 ];
 
 var MONTHS = ["2026-10", "2026-11"];
 
 /* type: "income" (uang masuk) or "expense" (uang keluar). */
 var TRANSACTIONS = [
-  /* --- Oktober 2026 --- */
-  { id: "okt-01", date: "2026-10-01", desc: "Gaji Ayah (karyawan toko)", category: "makanan", amount: 3800000, type: "income" },
-  { id: "okt-02", date: "2026-10-02", desc: "Belanja pasar mingguan", category: "makanan", amount: 390000, type: "expense" },
-  { id: "okt-03", date: "2026-10-03", desc: "Bayar kontrakan", category: "hunian", amount: 700000, type: "expense" },
-  { id: "okt-04", date: "2026-10-05", desc: "Gaji Ibu (jualan kue)", category: "makanan", amount: 1600000, type: "income" },
-  { id: "okt-05", date: "2026-10-05", desc: "Beras 10 kg", category: "makanan", amount: 130000, type: "expense" },
-  { id: "okt-06", date: "2026-10-06", desc: "SPP anak (2 anak)", category: "sekolah", amount: 450000, type: "expense" },
-  { id: "okt-07", date: "2026-10-07", desc: "Listrik token", category: "hunian", amount: 275000, type: "expense" },
-  { id: "okt-08", date: "2026-10-08", desc: "Bensin motor", category: "transport", amount: 200000, type: "expense" },
-  { id: "okt-09", date: "2026-10-09", desc: "Belanja pasar mingguan", category: "makanan", amount: 370000, type: "expense" },
-  { id: "okt-10", date: "2026-10-10", desc: "Pindah ke rekening tabungan", category: "tabungan", amount: 750000, type: "expense" },
-  { id: "okt-11", date: "2026-10-12", desc: "Air PAM", category: "hunian", amount: 95000, type: "expense" },
-  { id: "okt-12", date: "2026-10-13", desc: "Ojek daring (antar anak)", category: "transport", amount: 160000, type: "expense" },
-  { id: "okt-13", date: "2026-10-14", desc: "Buku dan alat tulis", category: "sekolah", amount: 120000, type: "expense" },
-  { id: "okt-14", date: "2026-10-15", desc: "Periksa gigi anak", category: "kesehatan", amount: 150000, type: "expense" },
-  { id: "okt-15", date: "2026-10-16", desc: "Belanja pasar mingguan", category: "makanan", amount: 360000, type: "expense" },
-  { id: "okt-16", date: "2026-10-17", desc: "Gas LPG 3 kg", category: "hunian", amount: 27000, type: "expense" },
-  { id: "okt-17", date: "2026-10-18", desc: "Internet rumah", category: "hunian", amount: 83000, type: "expense" },
-  { id: "okt-18", date: "2026-10-19", desc: "Les matematika anak", category: "sekolah", amount: 130000, type: "expense" },
-  { id: "okt-19", date: "2026-10-20", desc: "Obat batuk", category: "kesehatan", amount: 85000, type: "expense" },
-  { id: "okt-20", date: "2026-10-21", desc: "Pulsa dan paket data", category: "hiburan", amount: 96000, type: "expense" },
-  { id: "okt-21", date: "2026-10-22", desc: "Servis motor", category: "transport", amount: 120000, type: "expense" },
-  { id: "okt-22", date: "2026-10-23", desc: "Belanja pasar mingguan", category: "makanan", amount: 270000, type: "expense" },
-  { id: "okt-23", date: "2026-10-24", desc: "Vitamin keluarga", category: "kesehatan", amount: 65000, type: "expense" },
-  { id: "okt-24", date: "2026-10-25", desc: "Langganan tontonan", category: "hiburan", amount: 54000, type: "expense" },
-  { id: "okt-25", date: "2026-10-26", desc: "Makan di luar (akhir pekan)", category: "makanan", amount: 80000, type: "expense" },
-  { id: "okt-26", date: "2026-10-27", desc: "Parkir dan tol", category: "transport", amount: 80000, type: "expense" },
-  { id: "okt-27", date: "2026-10-28", desc: "Jajan anak sekolah", category: "makanan", amount: 40000, type: "expense" },
+  /* --- October 2026 --- */
+  { id: "oct-01", date: "2026-10-01", desc: "Dad's paycheck (store clerk)", category: "food", amount: 3800, type: "income" },
+  { id: "oct-02", date: "2026-10-02", desc: "Weekly grocery run", category: "food", amount: 390, type: "expense" },
+  { id: "oct-03", date: "2026-10-03", desc: "Rent payment", category: "housing", amount: 700, type: "expense" },
+  { id: "oct-04", date: "2026-10-05", desc: "Mom's income (home bakery)", category: "food", amount: 1600, type: "income" },
+  { id: "oct-05", date: "2026-10-05", desc: "Rice, 10 kg bag", category: "food", amount: 130, type: "expense" },
+  { id: "oct-06", date: "2026-10-06", desc: "Kids' school fees (2 kids)", category: "school", amount: 450, type: "expense" },
+  { id: "oct-07", date: "2026-10-07", desc: "Electricity bill", category: "housing", amount: 275, type: "expense" },
+  { id: "oct-08", date: "2026-10-08", desc: "Gas for the car", category: "transport", amount: 200, type: "expense" },
+  { id: "oct-09", date: "2026-10-09", desc: "Weekly grocery run", category: "food", amount: 370, type: "expense" },
+  { id: "oct-10", date: "2026-10-10", desc: "Moved to savings account", category: "savings", amount: 750, type: "expense" },
+  { id: "oct-11", date: "2026-10-12", desc: "Water bill", category: "housing", amount: 95, type: "expense" },
+  { id: "oct-12", date: "2026-10-13", desc: "Rideshare (school drop-off)", category: "transport", amount: 160, type: "expense" },
+  { id: "oct-13", date: "2026-10-14", desc: "Books and school supplies", category: "school", amount: 120, type: "expense" },
+  { id: "oct-14", date: "2026-10-15", desc: "Kids' dentist visit", category: "health", amount: 150, type: "expense" },
+  { id: "oct-15", date: "2026-10-16", desc: "Weekly grocery run", category: "food", amount: 360, type: "expense" },
+  { id: "oct-16", date: "2026-10-17", desc: "Propane tank refill", category: "housing", amount: 27, type: "expense" },
+  { id: "oct-17", date: "2026-10-18", desc: "Home internet", category: "housing", amount: 83, type: "expense" },
+  { id: "oct-18", date: "2026-10-19", desc: "Math tutoring", category: "school", amount: 130, type: "expense" },
+  { id: "oct-19", date: "2026-10-20", desc: "Cough medicine", category: "health", amount: 85, type: "expense" },
+  { id: "oct-20", date: "2026-10-21", desc: "Phone plan and data", category: "fun", amount: 96, type: "expense" },
+  { id: "oct-21", date: "2026-10-22", desc: "Car service", category: "transport", amount: 120, type: "expense" },
+  { id: "oct-22", date: "2026-10-23", desc: "Weekly grocery run", category: "food", amount: 270, type: "expense" },
+  { id: "oct-23", date: "2026-10-24", desc: "Family vitamins", category: "health", amount: 65, type: "expense" },
+  { id: "oct-24", date: "2026-10-25", desc: "Streaming subscription", category: "fun", amount: 54, type: "expense" },
+  { id: "oct-25", date: "2026-10-26", desc: "Eating out (weekend)", category: "food", amount: 80, type: "expense" },
+  { id: "oct-26", date: "2026-10-27", desc: "Parking and tolls", category: "transport", amount: 80, type: "expense" },
+  { id: "oct-27", date: "2026-10-28", desc: "Kids' school snacks", category: "food", amount: 40, type: "expense" },
 
   /* --- November 2026 --- */
-  { id: "nov-01", date: "2026-11-01", desc: "Gaji Ayah (karyawan toko)", category: "makanan", amount: 3800000, type: "income" },
-  { id: "nov-02", date: "2026-11-02", desc: "Belanja pasar mingguan", category: "makanan", amount: 400000, type: "expense" },
-  { id: "nov-03", date: "2026-11-03", desc: "Bayar kontrakan", category: "hunian", amount: 700000, type: "expense" },
-  { id: "nov-04", date: "2026-11-05", desc: "Gaji Ibu (jualan kue)", category: "makanan", amount: 1600000, type: "income" },
-  { id: "nov-05", date: "2026-11-05", desc: "Beras 10 kg", category: "makanan", amount: 135000, type: "expense" },
-  { id: "nov-06", date: "2026-11-06", desc: "SPP anak (2 anak)", category: "sekolah", amount: 450000, type: "expense" },
-  { id: "nov-07", date: "2026-11-07", desc: "Listrik token", category: "hunian", amount: 285000, type: "expense" },
-  { id: "nov-08", date: "2026-11-08", desc: "Bensin motor", category: "transport", amount: 200000, type: "expense" },
-  { id: "nov-09", date: "2026-11-09", desc: "Belanja pasar mingguan", category: "makanan", amount: 360000, type: "expense" },
-  { id: "nov-10", date: "2026-11-10", desc: "Pindah ke rekening tabungan", category: "tabungan", amount: 750000, type: "expense" },
-  { id: "nov-11", date: "2026-11-12", desc: "Air PAM", category: "hunian", amount: 95000, type: "expense" },
-  { id: "nov-12", date: "2026-11-13", desc: "Ojek daring (antar anak)", category: "transport", amount: 150000, type: "expense" },
-  { id: "nov-13", date: "2026-11-14", desc: "Buku dan alat tulis", category: "sekolah", amount: 120000, type: "expense" },
-  { id: "nov-14", date: "2026-11-15", desc: "Obat batuk", category: "kesehatan", amount: 85000, type: "expense" },
-  { id: "nov-15", date: "2026-11-16", desc: "Belanja pasar mingguan", category: "makanan", amount: 340000, type: "expense" },
-  { id: "nov-16", date: "2026-11-17", desc: "Gas LPG 3 kg", category: "hunian", amount: 27000, type: "expense" },
-  { id: "nov-17", date: "2026-11-18", desc: "Internet rumah", category: "hunian", amount: 93000, type: "expense" },
-  { id: "nov-18", date: "2026-11-19", desc: "Les matematika anak", category: "sekolah", amount: 130000, type: "expense" },
-  { id: "nov-19", date: "2026-11-20", desc: "Vitamin keluarga", category: "kesehatan", amount: 65000, type: "expense" },
-  { id: "nov-20", date: "2026-11-21", desc: "Pulsa dan paket data", category: "hiburan", amount: 96000, type: "expense" },
-  { id: "nov-21", date: "2026-11-22", desc: "Servis motor", category: "transport", amount: 80000, type: "expense" },
-  { id: "nov-22", date: "2026-11-23", desc: "Belanja pasar mingguan", category: "makanan", amount: 310000, type: "expense" },
-  { id: "nov-23", date: "2026-11-24", desc: "Makan di luar (akhir pekan)", category: "makanan", amount: 120000, type: "expense" },
-  { id: "nov-24", date: "2026-11-25", desc: "Parkir dan tol", category: "transport", amount: 70000, type: "expense" },
-  { id: "nov-25", date: "2026-11-26", desc: "Jajan anak sekolah", category: "makanan", amount: 45000, type: "expense" },
-  { id: "nov-26", date: "2026-11-26", desc: "Langganan tontonan", category: "hiburan", amount: 54000, type: "expense" }
+  { id: "nov-01", date: "2026-11-01", desc: "Dad's paycheck (store clerk)", category: "food", amount: 3800, type: "income" },
+  { id: "nov-02", date: "2026-11-02", desc: "Weekly grocery run", category: "food", amount: 400, type: "expense" },
+  { id: "nov-03", date: "2026-11-03", desc: "Rent payment", category: "housing", amount: 700, type: "expense" },
+  { id: "nov-04", date: "2026-11-05", desc: "Mom's income (home bakery)", category: "food", amount: 1600, type: "income" },
+  { id: "nov-05", date: "2026-11-05", desc: "Rice, 10 kg bag", category: "food", amount: 135, type: "expense" },
+  { id: "nov-06", date: "2026-11-06", desc: "Kids' school fees (2 kids)", category: "school", amount: 450, type: "expense" },
+  { id: "nov-07", date: "2026-11-07", desc: "Electricity bill", category: "housing", amount: 285, type: "expense" },
+  { id: "nov-08", date: "2026-11-08", desc: "Gas for the car", category: "transport", amount: 200, type: "expense" },
+  { id: "nov-09", date: "2026-11-09", desc: "Weekly grocery run", category: "food", amount: 360, type: "expense" },
+  { id: "nov-10", date: "2026-11-10", desc: "Moved to savings account", category: "savings", amount: 750, type: "expense" },
+  { id: "nov-11", date: "2026-11-12", desc: "Water bill", category: "housing", amount: 95, type: "expense" },
+  { id: "nov-12", date: "2026-11-13", desc: "Rideshare (school drop-off)", category: "transport", amount: 150, type: "expense" },
+  { id: "nov-13", date: "2026-11-14", desc: "Books and school supplies", category: "school", amount: 120, type: "expense" },
+  { id: "nov-14", date: "2026-11-15", desc: "Cough medicine", category: "health", amount: 85, type: "expense" },
+  { id: "nov-15", date: "2026-11-16", desc: "Weekly grocery run", category: "food", amount: 340, type: "expense" },
+  { id: "nov-16", date: "2026-11-17", desc: "Propane tank refill", category: "housing", amount: 27, type: "expense" },
+  { id: "nov-17", date: "2026-11-18", desc: "Home internet", category: "housing", amount: 93, type: "expense" },
+  { id: "nov-18", date: "2026-11-19", desc: "Math tutoring", category: "school", amount: 130, type: "expense" },
+  { id: "nov-19", date: "2026-11-20", desc: "Family vitamins", category: "health", amount: 65, type: "expense" },
+  { id: "nov-20", date: "2026-11-21", desc: "Phone plan and data", category: "fun", amount: 96, type: "expense" },
+  { id: "nov-21", date: "2026-11-22", desc: "Car service", category: "transport", amount: 80, type: "expense" },
+  { id: "nov-22", date: "2026-11-23", desc: "Weekly grocery run", category: "food", amount: 310, type: "expense" },
+  { id: "nov-23", date: "2026-11-24", desc: "Eating out (weekend)", category: "food", amount: 120, type: "expense" },
+  { id: "nov-24", date: "2026-11-25", desc: "Parking and tolls", category: "transport", amount: 70, type: "expense" },
+  { id: "nov-25", date: "2026-11-26", desc: "Kids' school snacks", category: "food", amount: 45, type: "expense" },
+  { id: "nov-26", date: "2026-11-26", desc: "Streaming subscription", category: "fun", amount: 54, type: "expense" }
 ];
 
 var GOALS = [
-  { id: "darurat",  name: "Dana Darurat",            target: 10000000, saved: 4250000, note: "Target 6 bulan pengeluaran pokok. Disimpan di rekening terpisah." },
-  { id: "liburan",  name: "Liburan Keluarga ke Bandung", target: 3000000, saved: 1150000, note: "Tiket kereta, penginapan 2 malam, dan jajan selama liburan." },
-  { id: "laptop",   name: "Laptop untuk Anak",      target: 5500000, saved: 2050000, note: "Untuk belajar dan tugas sekolah anak sulung." },
-  { id: "dapur",    name: "Renovasi Dapur",         target: 8000000, saved: 900000,  note: "Ganti kompor, rak piring, dan cat ulang dinding dapur." }
+  { id: "emergency", name: "Emergency Fund",            target: 10000, saved: 4250, note: "Target: 6 months of core spending. Kept in a separate account." },
+  { id: "vacation",  name: "Family Vacation to the Beach", target: 3000, saved: 1150, note: "Train tickets, 2 nights away, and spending money for the trip." },
+  { id: "laptop",    name: "Laptop for the Kids",       target: 5500, saved: 2050, note: "For homework and school projects for the oldest child." },
+  { id: "kitchen",   name: "Kitchen Renovation",        target: 8000, saved: 900,  note: "New stove, dish rack, and a fresh coat of paint on the kitchen walls." }
 ];
 
 var TIPS = [
-  { title: "Belanja dengan daftar, seminggu sekali", body: "Tulis daftar belanja sebelum ke pasar dan patuhi daftar itu. Keluarga Santoso belanja seminggu sekali dan menghemat sekitar Rp 100.000 per bulan dibanding belanja harian tanpa daftar." },
-  { title: "Masak bekal, kurangi jajan di luar", body: "Satu kali makan di luar untuk empat orang bisa Rp 120.000. Bekal dari rumah untuk anak sekolah dan bekal kerja memangkas pos ini sampai setengahnya." },
-  { title: "Pisahkan uang begitu gajian masuk", body: "Begitu gaji masuk, langsung pindahkan jatah tabungan (di sini Rp 750.000) ke rekening terpisah. Uang yang tidak terlihat tidak ikut terbelanjakan." },
-  { title: "Cek langganan setiap bulan", body: "Langganan tontonan dan paket data yang jarang dipakai sebaiknya dihentikan. Satu langganan Rp 54.000 per bulan sama dengan Rp 648.000 setahun." },
-  { title: "Dana darurat dulu, keinginan belakangan", body: "Sebelum menambah hiburan, pastikan dana darurat jalan. Target awal: cukup untuk 3 bulan pengeluaran pokok, lalu naikkan ke 6 bulan." },
-  { title: "Bandingkan harga sebelum beli besar", body: "Untuk pembelian di atas Rp 500.000 — seperti laptop atau kompor — bandingkan harga di tiga tempat dulu. Selisihnya sering cukup untuk satu minggu belanja." },
-  { title: "Servis motor tepat waktu", body: "Servis rutin Rp 80.000–120.000 jauh lebih murah daripada turun mesin. Catat jadwal servis di halaman Transaksi sebagai pengingat." },
-  { title: "Ajak anak ikut menabung", body: "Beri anak celengan dan target kecil, misalnya Rp 50.000 untuk mainan. Anak belajar menunggu dan memilih, keluarga belajar disiplin bersama." }
+  { title: "Shop with a list, once a week", body: "Write the shopping list before you go to the store and stick to it. The Johnsons shop once a week and save about $100 a month compared with daily trips with no list." },
+  { title: "Pack lunches, cut back on eating out", body: "One meal out for four people can cost $120. Packed lunches for the kids and for work cut this category to about half." },
+  { title: "Move the money as soon as payday lands", body: "The moment the paycheck arrives, move the savings share (here $750) to a separate account. Money you cannot see does not get spent." },
+  { title: "Review subscriptions every month", body: "Cancel a streaming or data plan you rarely use. One $54-a-month subscription is $648 a year." },
+  { title: "Emergency fund first, wants second", body: "Before adding fun spending, make sure the emergency fund is growing. First goal: enough for 3 months of core spending, then raise it to 6 months." },
+  { title: "Compare prices before big purchases", body: "For anything over $500 — a laptop or a stove, say — compare prices in three places first. The difference often covers a whole week of groceries." },
+  { title: "Service the car on schedule", body: "A routine service at $80–$120 is far cheaper than an engine repair. Note the service date in the Transactions page as a reminder." },
+  { title: "Let the kids save too", body: "Give each child a piggy bank and a small target, say $50 for a toy. Kids learn to wait and choose, and the whole family learns discipline together." }
 ];
 
 var GUIDE_503020 = {
-  title: "Patokan 50 / 30 / 20",
-  body: "Patokan sederhana yang dipakai banyak keluarga: 50% penghasilan untuk kebutuhan (makan, hunian, transport, sekolah), 30% untuk keinginan (hiburan, makan di luar), 20% untuk tabungan dan bayar utang. Keluarga Santoso bulan ini: kebutuhan sekitar 79%, keinginan sekitar 5% (hiburan dan makan di luar), tabungan 14% — tabungannya sudah dekat patokan, tapi pos kebutuhan masih berat karena kontrakan. Gunakan patokan ini sebagai arah, bukan hukuman."
+  title: "The 50 / 30 / 20 rule",
+  body: "A simple rule many families use: 50% of income for needs (food, housing, transport, school), 30% for wants (fun, eating out), 20% for saving and paying off debt. The Johnsons this month: needs about 79%, wants about 5% (fun and eating out), savings 14% — the savings are already close to the target, but needs still weigh heavy because of rent. Use the rule as a direction, not a punishment."
 };

@@ -8,7 +8,7 @@ function donutChart(items, size, centerLabel, centerValue) {
   var c = 2 * Math.PI * r;
   var offset = 0;
   var parts = [];
-  parts.push('<svg viewBox="0 0 200 200" width="' + size + '" height="' + size + '" role="img" aria-label="Diagram lingkaran pengeluaran per kategori">');
+  parts.push('<svg viewBox="0 0 200 200" width="' + size + '" height="' + size + '" role="img" aria-label="Donut chart of spending by category">');
   parts.push('<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="#e7e2d2" stroke-width="26"></circle>');
   for (var j = 0; j < items.length; j++) {
     var frac = items[j].value / total;
@@ -35,7 +35,7 @@ function barChart(items, width, height) {
   var valueW = 92;
   var trackW = width - labelW - valueW - 16;
   var parts = [];
-  parts.push('<svg viewBox="0 0 ' + width + ' ' + height + '" width="100%" role="img" aria-label="Diagram batang pengeluaran per kategori">');
+  parts.push('<svg viewBox="0 0 ' + width + ' ' + height + '" width="100%" role="img" aria-label="Bar chart of spending by category">');
   for (var j = 0; j < items.length; j++) {
     var y = j * rowH + Math.floor((rowH - barH) / 2);
     var w = Math.max(2, Math.round((items[j].value / max) * trackW));
