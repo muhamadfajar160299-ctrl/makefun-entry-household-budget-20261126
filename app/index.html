@@ -3,47 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FamilyWallet — A tidy household budget, every month</title>
-<meta name="description" content="FamilyWallet: a household budget site for the Johnson family of Austin, Texas. Example figures, real tools: dashboard, categories, planner, savings goals, transactions, bills, and money tips.">
+<title>FamilyWallet — Household Budget</title>
+<meta name="description" content="FamilyWallet: a tidy household budget for the Johnson family of Austin, Texas. Income, spending, bills, savings goals and a monthly planner, all in one place.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
+<header class="top">
+  <div class="top-inner">
     <a class="brand" href="#/dashboard"><span class="brand-mark">Fw</span><span class="brand-name">FamilyWallet</span><span class="brand-tag">A tidy household budget, every month</span></a>
-    <nav class="topnav" id="mainNav" aria-label="Main navigation">
-      <a href="#/dashboard">Dashboard</a>
-      <a href="#/categories">Categories</a>
-      <a href="#/planner">Planner</a>
-      <a href="#/goals">Savings Goals</a>
-      <a href="#/transactions">Transactions</a>
-      <a href="#/bills">Bills</a>
-      <a href="#/tips">Money Tips</a>
-    </nav>
-    <label class="month-picker">Month
-      <select id="monthSel" aria-label="Choose month">
-        <option value="2026-10">October 2026</option>
+    <label class="month-pick">Month
+      <select id="month-select" aria-label="Month">
         <option value="2026-11" selected>November 2026</option>
+        <option value="2026-10">October 2026</option>
       </select>
     </label>
   </div>
+  <nav id="nav" aria-label="Sections">
+    <a href="#/dashboard" data-route="dashboard">Dashboard</a>
+    <a href="#/categories" data-route="categories">Categories</a>
+    <a href="#/planner" data-route="planner">Planner</a>
+    <a href="#/goals" data-route="goals">Savings Goals</a>
+    <a href="#/transactions" data-route="transactions">Transactions</a>
+    <a href="#/bills" data-route="bills">Bills</a>
+    <a href="#/tips" data-route="tips">Money Tips</a>
+  </nav>
 </header>
-<main class="wrap" id="page"></main>
-<footer class="footer">
-  <div class="footer-inner">
-    <p>FamilyWallet is an example household budget for the Johnson family of Austin, Texas — two parents and two kids, ages 9 and 6. Every figure on this site is an example figure, not official statistics and not financial advice.</p>
-    <nav id="footNav" aria-label="Footer navigation">
-      <a href="#/dashboard">Dashboard</a>
-      <a href="#/categories">Categories</a>
-      <a href="#/planner">Planner</a>
-      <a href="#/goals">Savings Goals</a>
-      <a href="#/transactions">Transactions</a>
-      <a href="#/bills">Bills</a>
-      <a href="#/tips">Money Tips</a>
-    </nav>
-  </div>
+<main id="view"></main>
+<footer>
+  <p>FamilyWallet is an example household budget for the Johnson family of Austin, Texas — two parents and two kids, ages 9 and 6. Every figure on this site is an example figure, not official statistics and not financial advice.</p>
+  <p class="foot-nav">
+    <a href="#/dashboard">Dashboard</a>
+    <a href="#/categories">Categories</a>
+    <a href="#/planner">Planner</a>
+    <a href="#/goals">Savings Goals</a>
+    <a href="#/transactions">Transactions</a>
+    <a href="#/bills">Bills</a>
+    <a href="#/tips">Money Tips</a>
+  </p>
 </footer>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

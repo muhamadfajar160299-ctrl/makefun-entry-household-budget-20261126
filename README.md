@@ -1,40 +1,35 @@
+[![make.fun](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+[![rank](https://make.fun/badge/best-household-budget-site-20261126-1457/muhamadfajar160299-ctrl/makefun-entry-household-budget-20261126/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+[![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/muhamadfajar160299-ctrl/makefun-entry-household-budget-20261126/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+
 # FamilyWallet — Household Budget
 
-[![Make.fun](https://make.fun/badge/best-household-budget-site-20261126-1457.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
-[![Rank](https://make.fun/badge/best-household-budget-site-20261126-1457/muhamadfajar160299-ctrl/makefun-entry-household-budget-20261126/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
-[![Reward](https://make.fun/badge/best-household-budget-site-20261126-1457/muhamadfajar160299-ctrl/makefun-entry-household-budget-20261126/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457)
+A working household budget site for the Johnson family of Austin, Texas — two parents and two kids, ages 9 and 6 — for November 2026. Income $5,400, spending $4,410, savings $750, $240 left. Seven spending categories, six bills a month, four savings goals, a month-by-month planner and money tips, all with real figures and every control doing what it says.
 
-A household budget site for an example American family (the Johnsons, Austin, Texas), built as plain static files under `app/` — no build step, no network request, works on desktop and on a phone. All figures are example figures for the example family, labelled as such on the site; nothing is presented as an official statistic.
+## What it shows
 
-## What it covers
+- **Dashboard** — the four headline numbers, the November budget check (Food ran $110 over), a spending donut, budget-vs-actual bars, bills due, the goal in focus, the latest transactions and a six-month income-vs-spending bar chart.
+- **Categories** — donut or bars, the full budget-vs-spent table, notes per category and an October-vs-November comparison.
+- **Planner** — the November review, the December plan, and the $110 fix as a working control: move $110 of December's Health budget onto Food and the plan still balances.
+- **Savings Goals** — Emergency Fund, Family Vacation, Laptop for the Kids and Kitchen Renovation, with progress bars and a goal in focus.
+- **Transactions** — the month's spending, filterable by category.
+- **Bills** — the schedule with All / Paid / Upcoming filters, Mark-paid buttons that stick, a December preview and bill totals by month.
+- **Money Tips** — six habits tied to the family's own numbers.
 
-- **Dashboard** — monthly income, spending, savings and money left, savings rate, spending donut, budget-vs-actual bars, recent transactions.
-- **Categories** — spending categories with a donut/bar chart toggle and a per-category budget vs actual table.
-- **Planner** — editable budget per category, totals vs income, 50/30/20 guide.
-- **Savings Goals** — savings goals with progress meters and add-contribution forms.
-- **Transactions** — add, edit and delete transactions, filter by category and month, search, sortable columns.
-- **Money Tips** — practical money-saving tips for a household.
-
-## Structure
-
-- `app/index.html` — the shell: header, navigation, footer
-- `app/data.js` — the example family's figures and transactions
-- `app/charts.js` — hand-written SVG charts (donut, bars, line)
-- `app/app.js` — hash routing and all controls
-- `app/format.js` — dollar formatting helpers
-- `app/style.css` — the whole look
-- `main.ts` — hands the site in: copies `app/` and `screenshots/` to the output directory and writes `dossier.json`
+The month selector switches between November and October 2026, each with its own figures. Marked-paid bills and the planner fix are saved in the browser.
 
 ## Run it
 
-Serve `app/` with any static server, for example:
+Serve `app/` with any static server and open `index.html`:
 
 ```sh
-python3 -m http.server 8080 --directory app
+python3 -m http.server --directory app 8080
 ```
 
-Then open http://localhost:8080 — no network requests are made.
+No build step, no network request, no framework. The site is plain HTML, CSS and JavaScript under `app/`, split into files with one job each (`data.js`, `charts.js`, `render.js`, `app.js`).
 
-## License
+Every figure on the site is an example figure for this family, not official statistics and not financial advice.
 
-MIT — see [LICENSE](LICENSE).
+## Entry
+
+Built for the make.fun competition [Make the best household budget site](https://make.fun/bounty/best-household-budget-site-20261126-1457). `main.ts` copies `app/` and `screenshots/` to the output directory and writes `dossier.json` with `buildDossier` from `vendor/makefun-frontend.ts`.
